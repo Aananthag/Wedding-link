@@ -5,57 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invitation | Dr. Ananya A. G. &amp; Dr. Vikhnesh V.</title>
 
-  <!-- Open Graph tags for clean WhatsApp / SMS link previews -->
-  <meta property="og:title" content="Wedding Invitation | Dr. Ananya A. G. & Dr. Vikhnesh V." />
+  <!-- Open Graph metadata for clean link previews on WhatsApp, SMS, and email -->
+  <meta property="og:title" content="Wedding Invitation | Dr. Ananya A. G. &amp; Dr. Vikhnesh V." />
   <meta property="og:description" content="Sunday, 07 February 2027 · Muhurtham: 10:40 AM – 11:20 AM IST · Meva Convention Center, Palachira, Varkala, Trivandrum" />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts: Cormorant Garamond, Great Vibes & Lora -->
+  <!-- Non-blocking Google Fonts with immediate serif/script fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: '#F6F2E7',
-            'ivory-warm': '#EFE9DA',
-            kasavu: '#A88432',
-            'kasavu-light': '#D4B46A',
-            'kasavu-dark': '#7A5B1A',
-            maroon: '#6E1F2A',
-            'maroon-deep': '#4E141C',
-            forest: '#234A32',
-          },
-          fontFamily: {
-            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            script: ['"Great Vibes"', 'cursive'],
-            body: ['"Lora"', 'Georgia', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    /* Soft warm ivory parchment with fine linen/paper grain and radial spotlight */
+    :root {
+      --ivory: #F6F2E7;
+      --ivory-warm: #EFE9DA;
+      --ivory-card: rgba(255, 253, 248, 0.84);
+      --kasavu: #A88432;
+      --kasavu-light: #D4B46A;
+      --kasavu-bright: #DFBE6F;
+      --kasavu-dark: #7A5B1A;
+      --maroon: #6E1F2A;
+      --maroon-deep: #4E141C;
+      --forest: #234A32;
+      --ink: #2C241B;
+      --ink-muted: #4A3F32;
+
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-script: "Great Vibes", "Brush Script MT", cursive;
+      --font-body: "Lora", Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #EFE9DA;
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background-color: var(--ivory-warm);
       background-image:
-        radial-gradient(ellipse at 50% 10%, rgba(255, 253, 246, 0.92) 0%, rgba(239, 233, 218, 0.4) 55%, rgba(226, 216, 194, 0.85) 100%),
-        repeating-linear-gradient(0deg, rgba(168, 132, 50, 0.018) 0px, rgba(168, 132, 50, 0.018) 1px, transparent 1px, transparent 4px),
-        repeating-linear-gradient(90deg, rgba(110, 31, 42, 0.014) 0px, rgba(110, 31, 42, 0.014) 1px, transparent 1px, transparent 4px),
-        radial-gradient(rgba(168, 132, 50, 0.085) 1px, transparent 0);
-      background-size: 100% 100%, 4px 4px, 4px 4px, 24px 24px;
-      color: #2C241B;
+        radial-gradient(ellipse at 50% 8%, rgba(255, 253, 246, 0.94) 0%, rgba(239, 233, 218, 0.45) 56%, rgba(224, 213, 189, 0.88) 100%),
+        repeating-linear-gradient(0deg, rgba(168, 132, 50, 0.022) 0px, rgba(168, 132, 50, 0.022) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(110, 31, 42, 0.016) 0px, rgba(110, 31, 42, 0.016) 1px, transparent 1px, transparent 4px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Ambient floating gold dust canvas */
@@ -68,154 +71,275 @@
       z-index: 0;
     }
 
-    /* Main luxury invitation card */
-    .kasavu-frame {
+    .page-wrap {
       position: relative;
       z-index: 1;
-      background-color: #F6F2E7;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    @media (min-width: 640px) {
+      .page-wrap {
+        padding: 36px 24px 64px;
+      }
+    }
+
+    /* Royal Kasavu framed card */
+    .kasavu-frame {
+      background-color: var(--ivory);
+      border-radius: 20px;
+      padding: 10px;
       box-shadow:
-        0 32px 90px rgba(62, 42, 16, 0.2),
-        0 10px 28px rgba(110, 31, 42, 0.1),
-        0 0 0 1px rgba(168, 132, 50, 0.3);
+        0 28px 80px rgba(62, 42, 16, 0.18),
+        0 8px 24px rgba(110, 31, 42, 0.09),
+        0 0 0 1px rgba(168, 132, 50, 0.35);
     }
 
-    /* Kasavu double-border frame */
+    @media (min-width: 640px) {
+      .kasavu-frame {
+        border-radius: 24px;
+        padding: 14px;
+      }
+    }
+
     .kasavu-outer-border {
-      border: 2.5px solid #A88432;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(246, 242, 231, 0.96), rgba(168, 132, 50, 0.16));
+      border: 2px solid var(--kasavu);
+      border-radius: 14px;
+      padding: 8px;
+      background: linear-gradient(
+        135deg,
+        rgba(212, 180, 106, 0.16),
+        rgba(246, 242, 231, 0.94),
+        rgba(168, 132, 50, 0.16)
+      );
     }
 
-    /* Woven antique gold band with delicate Deep Temple Maroon pinstripe */
+    @media (min-width: 640px) {
+      .kasavu-outer-border {
+        border-radius: 18px;
+        padding: 10px;
+      }
+    }
+
+    /* Woven kasavu gold band with maroon pinstripe */
     .kasavu-woven-band {
-      border: 1.5px solid rgba(110, 31, 42, 0.8);
+      border: 1.25px solid rgba(110, 31, 42, 0.78);
+      border-radius: 10px;
+      padding: 7px;
       background:
         repeating-linear-gradient(
           45deg,
-          rgba(168, 132, 50, 0.22) 0px,
-          rgba(168, 132, 50, 0.22) 2px,
-          rgba(212, 175, 55, 0.12) 2px,
-          rgba(212, 175, 55, 0.12) 4px,
-          transparent 4px,
-          transparent 7px
+          rgba(168, 132, 50, 0.24) 0px,
+          rgba(168, 132, 50, 0.24) 2.5px,
+          rgba(212, 180, 106, 0.12) 2.5px,
+          rgba(212, 180, 106, 0.12) 4.5px,
+          transparent 4.5px,
+          transparent 7.5px
         ),
         repeating-linear-gradient(
           -45deg,
-          rgba(168, 132, 50, 0.22) 0px,
-          rgba(168, 132, 50, 0.22) 2px,
-          transparent 2px,
-          transparent 7px
+          rgba(168, 132, 50, 0.24) 0px,
+          rgba(168, 132, 50, 0.24) 2.5px,
+          transparent 2.5px,
+          transparent 7.5px
         );
-      padding: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .kasavu-woven-band {
+        border-radius: 13px;
+        padding: 9px;
+      }
     }
 
     .kasavu-inner-border {
-      border: 1.5px solid #A88432;
-      outline: 1px solid rgba(35, 74, 50, 0.4);
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid var(--kasavu);
+      outline: 1px solid rgba(35, 74, 50, 0.36);
       outline-offset: -5px;
-      background-color: #F6F2E7;
+      border-radius: 7px;
+      padding: 36px 18px 40px;
+      background-color: var(--ivory);
       background-image:
-        radial-gradient(ellipse at 50% 6%, rgba(212, 175, 55, 0.18) 0%, transparent 48%),
-        radial-gradient(circle at 50% 100%, rgba(212, 180, 106, 0.12) 0%, transparent 42%),
+        radial-gradient(ellipse at 50% 4%, rgba(212, 180, 106, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 50% 100%, rgba(212, 180, 106, 0.13) 0%, transparent 44%),
         radial-gradient(rgba(168, 132, 50, 0.05) 0.75px, transparent 0.75px);
       background-size: 100% 100%, 100% 100%, 16px 16px;
     }
 
-    /* Metallic antique gold foil shimmer on the couple's names */
-    .gold-shimmer-text {
-      background: linear-gradient(
-        112deg,
-        #6E1F2A 0%,
-        #6E1F2A 26%,
-        #A88432 45%,
-        #D4AF37 50%,
-        #A88432 55%,
-        #6E1F2A 74%,
-        #6E1F2A 100%
-      );
-      background-size: 240% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: goldShimmer 7s ease-in-out infinite;
+    @media (min-width: 640px) {
+      .kasavu-inner-border {
+        border-radius: 9px;
+        padding: 52px 44px 54px;
+      }
     }
 
-    /* Ambient floating gold dust canvas */
-    #gold-dust-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    /* Decorative SVG layers */
+    .arch-svg {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 620px;
+      height: auto;
       pointer-events: none;
-      z-index: 0;
+      opacity: 0.72;
     }
 
-    /* Main luxury invitation card */
-    .kasavu-frame {
+    .garland-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+      transform-origin: center top;
+      animation: garlandSway 6.5s ease-in-out infinite;
+    }
+
+    @keyframes garlandSway {
+      0%, 100% { transform: rotate(-0.35deg); }
+      50% { transform: rotate(0.35deg); }
+    }
+
+    .corner-filigree {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      color: rgba(168, 132, 50, 0.78);
+      pointer-events: none;
+    }
+    .corner-filigree.tl { top: 12px; left: 12px; }
+    .corner-filigree.tr { top: 12px; right: 12px; transform: scaleX(-1); }
+    .corner-filigree.bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+    .corner-filigree.br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+    .leaf-watermark {
+      position: absolute;
+      bottom: 22px;
+      width: 112px;
+      height: auto;
+      color: rgba(35, 74, 50, 0.11);
+      pointer-events: none;
+    }
+    .leaf-watermark.left { left: 14px; }
+    .leaf-watermark.right { right: 14px; transform: scaleX(-1); }
+
+    @media (min-width: 640px) {
+      .leaf-watermark { width: 144px; }
+    }
+
+    /* Lamp animations */
+    .lamp-flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 2.4s ease-in-out infinite;
+    }
+    .lamp-flame.delay-1 { animation-delay: 0.45s; }
+    .lamp-flame.delay-2 { animation-delay: 0.9s; }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.95; }
+      45% { transform: scaleY(1.08) translateY(-1px); opacity: 1; }
+      75% { transform: scaleY(0.96) translateY(0.5px); opacity: 0.92; }
+    }
+
+    .lamp-halo {
+      transform-origin: center;
+      animation: lampGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes lampGlow {
+      0%, 100% { opacity: 0.58; transform: scale(1); }
+      50% { opacity: 0.88; transform: scale(1.08); }
+    }
+
+    /* Typography & metallic gold shimmer with guaranteed visible fallback */
+    .content-layer {
       position: relative;
-      z-index: 1;
-      background-color: #F6F2E7;
-      box-shadow:
-        0 28px 80px rgba(62, 42, 16, 0.16),
-        0 8px 24px rgba(110, 31, 42, 0.08),
-        0 0 0 1px rgba(168, 132, 50, 0.25);
+      z-index: 10;
+      text-align: center;
     }
 
-    /* Kasavu double-border frame */
-    .kasavu-outer-border {
-      border: 2.5px solid #A88432;
-      background: linear-gradient(135deg, rgba(212, 180, 106, 0.12), rgba(246, 242, 231, 0.9), rgba(168, 132, 50, 0.12));
+    .tagline {
+      margin: 0 0 10px;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.875rem;
+      color: rgba(35, 74, 50, 0.88);
+      letter-spacing: 0.03em;
     }
 
-    /* Woven antique gold band with maroon & forest hairline rules */
-    .kasavu-woven-band {
-      border: 1px solid rgba(110, 31, 42, 0.72);
-      background:
-        repeating-linear-gradient(
-          45deg,
-          rgba(168, 132, 50, 0.2) 0px,
-          rgba(168, 132, 50, 0.2) 2.5px,
-          transparent 2.5px,
-          transparent 6.5px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(168, 132, 50, 0.2) 0px,
-          rgba(168, 132, 50, 0.2) 2.5px,
-          transparent 2.5px,
-          transparent 6.5px
-        );
-      padding: 7px;
+    .invitation-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 360px;
+      margin: 0 auto 26px;
     }
 
-    .kasavu-inner-border {
-      border: 1.5px solid #A88432;
-      outline: 1px solid rgba(35, 74, 50, 0.35);
-      outline-offset: -5px;
-      background-color: #F6F2E7;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(212, 180, 106, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 50% 100%, rgba(212, 180, 106, 0.11) 0%, transparent 40%),
-        radial-gradient(rgba(168, 132, 50, 0.045) 0.75px, transparent 0.75px);
-      background-size: 100% 100%, 100% 100%, 16px 16px;
+    .invitation-heading-row::before,
+    .invitation-heading-row::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(168, 132, 50, 0.82));
     }
 
-    /* Metallic antique gold shimmer on the couple's names */
+    .invitation-heading-row::after {
+      background: linear-gradient(270deg, transparent, rgba(168, 132, 50, 0.82));
+    }
+
+    .invitation-label {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--kasavu-dark);
+      white-space: nowrap;
+    }
+
+    .couple-names {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.35rem, 6.2vw, 3.75rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
     .gold-shimmer-text {
+      display: block;
+      color: var(--maroon);
       background: linear-gradient(
-        115deg,
-        #6E1F2A 0%,
-        #6E1F2A 30%,
-        #A88432 48%,
-        #C9A452 52%,
-        #A88432 56%,
-        #6E1F2A 72%,
-        #6E1F2A 100%
+        114deg,
+        var(--maroon) 0%,
+        var(--maroon) 28%,
+        var(--kasavu) 46%,
+        var(--kasavu-bright) 50%,
+        var(--kasavu) 54%,
+        var(--maroon) 72%,
+        var(--maroon) 100%
       );
       background-size: 240% auto;
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
       animation: goldShimmer 7.5s ease-in-out infinite;
+    }
+
+    @supports not (-webkit-background-clip: text) {
+      .gold-shimmer-text {
+        -webkit-text-fill-color: initial;
+        color: var(--maroon);
+      }
     }
 
     @keyframes goldShimmer {
@@ -224,412 +348,585 @@
       85%, 100% { background-position: 100% center; }
     }
 
-    /* Gentle flame flicker for the brass nilavilakku */
-    @keyframes flameFlicker {
-      0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.94; }
-      45% { transform: scaleY(1.09) translateY(-1px); opacity: 1; }
-      75% { transform: scaleY(0.96) translateY(0.5px); opacity: 0.92; }
+    .ampersand {
+      display: block;
+      font-family: var(--font-script);
+      font-style: normal;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5.5vw, 3.35rem);
+      line-height: 1.05;
+      color: var(--kasavu);
+      margin: 6px 0;
     }
 
-    .lamp-flame {
-      transform-origin: center bottom;
-      animation: flameFlicker 2.4s ease-in-out infinite;
+    .invite-subtitle {
+      margin: 22px auto 0;
+      max-width: 440px;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+      line-height: 1.65;
+      color: rgba(35, 74, 50, 0.92);
     }
 
-    /* Subtle warm glow behind the lamp flames */
-    @keyframes lampGlow {
-      0%, 100% { opacity: 0.55; transform: scale(1); }
-      50% { opacity: 0.85; transform: scale(1.08); }
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 390px;
+      margin: 28px auto;
     }
 
-    .lamp-halo {
-      transform-origin: center;
-      animation: lampGlow 3.2s ease-in-out infinite;
+    .ornate-divider::before,
+    .ornate-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(168, 132, 50, 0.6), var(--kasavu));
     }
 
-    /* Staggered smooth entrance animations */
-    @keyframes revealUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-    /* Gentle swaying animation for floral garlands */
-    @keyframes garlandSway {
-      0%, 100% { transform: rotate(-0.4deg); }
-      50% { transform: rotate(0.4deg); }
+    .ornate-divider::after {
+      background: linear-gradient(270deg, transparent, rgba(168, 132, 50, 0.6), var(--kasavu));
     }
 
-    .garland-sway {
-      transform-origin: center top;
-      animation: garlandSway 6.5s ease-in-out infinite;
+    /* Translucent ivory glass cards */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 500px;
+      margin: 0 auto;
     }
 
-    /* Elevated translucent warm ivory glassmorphism cards */
     .glass-card {
-      background: linear-gradient(180deg, rgba(255, 253, 248, 0.8) 0%, rgba(246, 242, 231, 0.62) 100%);
-      border: 1px solid rgba(168, 132, 50, 0.5);
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.9) 0%, var(--ivory-card) 100%);
+      border: 1px solid rgba(168, 132, 50, 0.52);
+      border-radius: 18px;
+      padding: 22px 20px;
       box-shadow:
         0 10px 28px rgba(110, 82, 24, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
 
-    /* Elevated parchment glass countdown tiles */
-    .countdown-tile {
-      background: linear-gradient(180deg, rgba(255, 253, 248, 0.88) 0%, rgba(246, 242, 231, 0.7) 100%);
-      border: 1px solid rgba(168, 132, 50, 0.6);
-      box-shadow:
-        0 8px 20px rgba(110, 82, 24, 0.09),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    @media (min-width: 640px) {
+      .glass-card {
+        padding: 26px 34px;
+      }
     }
 
-    .countdown-tile:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 12px 24px rgba(110, 82, 24, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    .card-kicker {
+      margin: 0 0 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--kasavu-dark);
     }
 
-    /* Subtle hover glow & lift for action buttons */
-    .luxury-btn {
+    .card-date {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      color: var(--forest);
+      letter-spacing: 0.02em;
+    }
+
+    .card-subdate {
+      margin: 3px 0 0;
+      font-size: 0.78rem;
+      color: rgba(35, 74, 50, 0.76);
+    }
+
+    .card-rule {
+      width: 84px;
+      height: 1px;
+      margin: 13px auto;
+      background: linear-gradient(90deg, transparent, rgba(168, 132, 50, 0.75), transparent);
+    }
+
+    .card-time {
+      margin: 0;
+      font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+      font-weight: 500;
+      color: var(--maroon);
+    }
+
+    .venue-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3.8vw, 1.9rem);
+      color: var(--forest);
+    }
+
+    .venue-address {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
       transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, color 0.22s ease;
     }
 
-    .luxury-btn:hover {
+    .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(110, 31, 42, 0.22), 0 0 0 1px rgba(212, 175, 55, 0.45);
     }
 
-    /* Print / Save-as-PDF styles */
-    /* ... existing code ... -->
-          <!-- Subtle Scalloped Temple-Inspired Top SVG Arch -->
-          <svg
-            class="absolute top-3 left-1/2 -translate-x-1/2 w-[92%] max-w-xl h-28 sm:h-32 pointer-events-none opacity-65"
-            viewBox="0 0 600 130"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            preserveAspectRatio="xMidYMin meet"
-          >
-            <path d="M18 124 C18 76, 56 46, 118 46 C158 46, 198 34, 244 20 C268 13, 286 6, 300 4 C314 6, 332 13, 356 20 C402 34, 442 46, 482 46 C544 46, 582 76, 582 124" stroke="#A88432" stroke-width="1.2"/>
-            <path d="M30 124 C30 84, 66 56, 122 56 C164 56, 202 44, 248 29 C272 22, 288 15, 300 13 C312 15, 328 22, 352 29 C398 44, 436 56, 478 56 C534 56, 570 84, 570 124" stroke="#6E1F2A" stroke-width="0.65" stroke-dasharray="3 3" opacity="0.55"/>
-          </svg>
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
 
-          <!-- Subtle Top Garland Swag (Jasmine & Marigold) flanking the Nilavilakku -->
-          <svg
-            class="garland-sway absolute top-0 left-0 w-full h-24 sm:h-28 pointer-events-none opacity-95"
-            viewBox="0 0 600 110"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            preserveAspectRatio="xMidYMin slice"
-          >
-            <!-- Left & Right Draped Garland Strings -->
-            <path d="M-10 4 Q 110 88 265 18" stroke="#A88432" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
-            <path d="M610 4 Q 490 88 335 18" stroke="#A88432" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
+    .btn-map {
+      margin-top: 18px;
+      padding: 12px 28px;
+      background-color: var(--maroon);
+      color: var(--ivory);
+      border: 1px solid rgba(212, 180, 106, 0.55);
+      box-shadow: 0 8px 20px rgba(110, 31, 42, 0.2);
+    }
 
-            <!-- Left Jasmine & Marigold Buds -->
-            <g fill="#FFFDF6" stroke="#D9CFAF" stroke-width="0.6">
-              <circle cx="38" cy="28" r="5"/><circle cx="58" cy="36" r="4.5"/><circle cx="78" cy="43" r="5"/>
-              <circle cx="118" cy="51" r="5"/><circle cx="138" cy="53" r="4.5"/><circle cx="158" cy="52" r="5"/>
-              <circle cx="198" cy="46" r="4.8"/><circle cx="218" cy="40" r="4.5"/><circle cx="238" cy="32" r="4.5"/>
-            </g>
-            <g fill="#D88A1E" opacity="0.88">
-              <circle cx="18" cy="18" r="4.8"/><circle cx="98" cy="48" r="5.5"/><circle cx="178" cy="50" r="5.5"/><circle cx="255" cy="24" r="4.2"/>
-            </g>
-            <g fill="#234A32" opacity="0.58">
-              <path d="M98 54 C93 64 96 71 98 74 C100 71 103 64 98 54 Z"/>
-              <path d="M178 56 C173 66 176 73 178 76 C180 73 183 66 178 56 Z"/>
-            </g>
+    .btn-map:hover {
+      background-color: var(--maroon-deep);
+      box-shadow: 0 12px 26px rgba(110, 31, 42, 0.28), 0 0 0 1px rgba(212, 180, 106, 0.5);
+    }
 
-            <!-- Right Jasmine & Marigold Buds (mirrored) -->
-            <g fill="#FFFDF6" stroke="#D9CFAF" stroke-width="0.6">
-              <circle cx="562" cy="28" r="5"/><circle cx="542" cy="36" r="4.5"/><circle cx="522" cy="43" r="5"/>
-              <circle cx="482" cy="51" r="5"/><circle cx="462" cy="53" r="4.5"/><circle cx="442" cy="52" r="5"/>
-              <circle cx="402" cy="46" r="4.8"/><circle cx="382" cy="40" r="4.5"/><circle cx="362" cy="32" r="4.5"/>
-            </g>
-            <g fill="#D88A1E" opacity="0.88">
-              <circle cx="582" cy="18" r="4.8"/><circle cx="502" cy="48" r="5.5"/><circle cx="422" cy="50" r="5.5"/><circle cx="345" cy="24" r="4.2"/>
-            </g>
-            <g fill="#234A32" opacity="0.58">
-              <path d="M502 54 C497 64 500 71 502 74 C504 71 507 64 502 54 Z"/>
-              <path d="M422 56 C417 66 420 73 422 76 C424 73 427 66 422 56 Z"/>
-            </g>
-          </svg>
+    /* Countdown */
+    .countdown-section {
+      margin-top: 38px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(168, 132, 50, 0.36);
+    }
 
-          <!-- Decorative Corner Filigree Accents (SVG) -->
-          <svg class="absolute top-3.5 left-3.5 w-10 h-10 sm:w-12 sm:h-12 text-kasavu/75 pointer-events-none" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 56V14C4 8.477 8.477 4 14 4H56" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M12 42V18C12 14.686 14.686 12 18 12H42" stroke="currentColor" stroke-width="0.9"/>
-            <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
-          </svg>
-          <svg class="absolute top-3.5 right-3.5 w-10 h-10 sm:w-12 sm:h-12 text-kasavu/75 pointer-events-none -scale-x-100" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 56V14C4 8.477 8.477 4 14 4H56" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M12 42V18C12 14.686 14.686 12 18 12H42" stroke="currentColor" stroke-width="0.9"/>
-            <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
-          </svg>
-          <svg class="absolute bottom-3.5 left-3.5 w-10 h-10 sm:w-12 sm:h-12 text-kasavu/75 pointer-events-none -scale-y-100" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 56V14C4 8.477 8.477 4 14 4H56" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M12 42V18C12 14.686 14.686 12 18 12H42" stroke="currentColor" stroke-width="0.9"/>
-            <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
-          </svg>
-          <svg class="absolute bottom-3.5 right-3.5 w-10 h-10 sm:w-12 sm:h-12 text-kasavu/75 pointer-events-none scale-x-[-1] scale-y-[-1]" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 56V14C4 8.477 8.477 4 14 4H56" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M12 42V18C12 14.686 14.686 12 18 12H42" stroke="currentColor" stroke-width="0.9"/>
-            <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
-          </svg>
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 460px;
+      margin: 14px auto 0;
+    }
 
-          <!-- Low-opacity Banana Leaf & Lotus Corner Watermarks (Bottom Left / Right) -->
-          <svg class="absolute bottom-6 left-4 w-24 sm:w-32 h-auto text-forest/[0.11] pointer-events-none" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M10 112 C25 75 55 40 110 20 C95 62 65 92 10 112 Z" fill="currentColor"/>
-            <path d="M10 112 C38 82 72 52 110 20" stroke="#F6F2E7" stroke-width="1.5"/>
-            <path d="M22 98 C35 72 48 60 68 48" stroke="#F6F2E7" stroke-width="0.9" opacity="0.7"/>
-            <path d="M40 90 C60 72 78 60 95 48" stroke="#F6F2E7" stroke-width="0.9" opacity="0.7"/>
-          </svg>
-          <svg class="absolute bottom-6 right-4 w-24 sm:w-32 h-auto text-forest/[0.11] pointer-events-none -scale-x-100" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M10 112 C25 75 55 40 110 20 C95 62 65 92 10 112 Z" fill="currentColor"/>
-            <path d="M10 112 C38 82 72 52 110 20" stroke="#F6F2E7" stroke-width="1.5"/>
-            <path d="M22 98 C35 72 48 60 68 48" stroke="#F6F2E7" stroke-width="0.9" opacity="0.7"/>
-            <path d="M40 90 C60 72 78 60 95 48" stroke="#F6F2E7" stroke-width="0.9" opacity="0.7"/>
-          </svg>
+    @media (min-width: 640px) {
+      .countdown-grid {
+        gap: 14px;
+      }
+    }
 
-          <!-- 1. Hero / Header Section -->
-          <header class="relative z-10 text-center flex flex-col items-center pt-5 sm:pt-6">
-            <!-- Nilavilakku Brass Lamp SVG -->
-            <div class="mb-4 sm:mb-5 reveal reveal-delay-1">
-              <svg class="w-18 h-26 sm:w-22 sm:h-30 mx-auto" width="84" height="118" viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traditional Kerala brass nilavilakku lamp">
-                <defs>
-                  <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#F6C85F" stop-opacity="0.65"/>
-                    <stop offset="100%" stop-color="#F6C85F" stop-opacity="0"/>
-                  </radialGradient>
-                  <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#8A671F"/>
-                    <stop offset="45%" stop-color="#DFBE6F"/>
-                    <stop offset="100%" stop-color="#8A671F"/>
-                  </linearGradient>
-                </defs>
-                <!-- Soft halo behind top flame -->
-                <circle class="lamp-halo" cx="50" cy="22" r="20" fill="url(#haloGrad)"/>
-                <!-- Center Flame -->
-                <g class="lamp-flame">
-                  <path d="M50 6C50 6 43.5 16.5 43.5 22C43.5 25.6 46.4 28.5 50 28.5C53.6 28.5 56.5 25.6 56.5 22C56.5 16.5 50 6 50 6Z" fill="#E6A328"/>
-                  <path d="M50 13.5C50 13.5 46.8 19 46.8 22C46.8 23.8 48.2 25.2 50 25.2C51.8 25.2 53.2 23.8 53.2 22C53.2 19 50 13.5 50 13.5Z" fill="#FFF7DC"/>
-                </g>
-                <!-- Left & Right Side Flames -->
-                <g class="lamp-flame" style="animation-delay: 0.45s;">
-                  <path d="M22 35C22 35 18 42 18 45.8C18 48 19.8 49.8 22 49.8C24.2 49.8 26 48 26 45.8C26 42 22 35 22 35Z" fill="#E6A328"/>
-                  <path d="M22 40C22 40 20.2 43.4 20.2 45.4C20.2 46.5 21 47.4 22 47.4C23 47.4 23.8 46.5 23.8 45.4C23.8 43.4 22 40 22 40Z" fill="#FFF7DC"/>
-                </g>
-                <g class="lamp-flame" style="animation-delay: 0.9s;">
-                  <path d="M78 35C78 35 74 42 74 45.8C74 48 75.8 49.8 78 49.8C80.2 49.8 82 48 82 45.8C82 42 78 35 78 35Z" fill="#E6A328"/>
-                  <path d="M78 40C78 40 76.2 43.4 76.2 45.4C76.2 46.5 77 47.4 78 47.4C79 47.4 79.8 46.5 79.8 45.4C79.8 43.4 78 40 78 40Z" fill="#FFF7DC"/>
-                </g>
-                <!-- Lamp Top Finial -->
-                <path d="M50 28.5C48.2 34.5 45.2 38.5 45.2 43.5H54.8C54.8 38.5 51.8 34.5 50 28.5Z" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
-                <!-- Lamp Oil Bowl -->
-                <path d="M16 49C20.5 57.5 33 63 50 63C67 63 79.5 57.5 84 49C77 51.8 64.5 53.2 50 53.2C35.5 53.2 23 51.8 16 49Z" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="1.1" stroke-linejoin="round"/>
-                <path d="M25 53.5C31.5 61 40 66 50 66C60 66 68.5 61 75 53.5" stroke="#6E5015" stroke-width="0.95"/>
-                <!-- Stem -->
-                <rect x="46" y="66" width="8" height="43" rx="2" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
-                <ellipse cx="50" cy="77" rx="7.2" ry="2.6" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
-                <ellipse cx="50" cy="92.5" rx="8.5" ry="3.1" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
-                <!-- Base -->
-                <path d="M39.5 109H60.5L65.5 117H34.5L39.5 109Z" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
-                <path d="M28 117H72L75 123.5H25L28 117Z" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="1"/>
-                <ellipse cx="50" cy="125" rx="26" ry="3.6" fill="#7A5B1A"/>
-              </svg>
-            </div>
+    .countdown-tile {
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.92) 0%, rgba(246, 242, 231, 0.76) 100%);
+      border: 1px solid rgba(168, 132, 50, 0.62);
+      border-radius: 14px;
+      padding: 12px 6px;
+      box-shadow:
+        0 8px 20px rgba(110, 82, 24, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    }
 
-            <!-- Header Tagline -->
-            <div class="reveal reveal-delay-2 flex flex-col items-center w-full">
-              <p class="font-body italic text-xs sm:text-sm text-forest/85 tracking-wide mb-2">
-                Together with their families
-              </p>
-              <div class="flex items-center justify-center gap-3 w-full max-w-xs mb-6 sm:mb-7">
-                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-kasavu/80"></span>
-                <h2 class="font-body text-xs sm:text-[13px] tracking-[0.28em] uppercase text-kasavu font-medium whitespace-nowrap">
-                  Wedding Invitation
-                </h2>
-                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-kasavu/80"></span>
-              </div>
-            </div>
+    .countdown-num {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.55rem, 4.5vw, 2.1rem);
+      line-height: 1;
+      color: var(--maroon);
+    }
 
-            <!-- Bride & Groom Names with Metallic Gold Shimmer & Great Vibes Ampersand -->
-            <h1 class="reveal reveal-delay-3 font-display italic font-bold text-[2.45rem] sm:text-5xl md:text-[3.65rem] leading-[1.12] tracking-[0.02em]">
-              <span class="block gold-shimmer-text">Dr. Ananya A. G.</span>
-              <span class="block font-script not-italic font-normal text-4xl sm:text-5xl text-kasavu my-1 sm:my-1.5 leading-none">&amp;</span>
-              <span class="block gold-shimmer-text">Dr. Vikhnesh V.</span>
-            </h1>
+    .countdown-label {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(35, 74, 50, 0.82);
+    }
 
-            <!-- Invitation Subtitle -->
-            <p class="reveal reveal-delay-3 mt-5 sm:mt-6 font-body italic text-sm sm:text-base text-forest/90 max-w-md leading-relaxed">
-              Cordially invite you to celebrate their wedding ceremony
-            </p>
+    .countdown-msg {
+      display: none;
+      margin: 14px 0 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--maroon);
+    }
+    .countdown-msg.is-visible {
+      display: block;
+    }
 
-            <!-- Ornate Gold Divider -->
-            <div class="reveal reveal-delay-3 mt-7 mb-7 flex items-center justify-center gap-3 w-full max-w-sm">
-              <span class="h-px flex-1 bg-gradient-to-r from-transparent via-kasavu/55 to-kasavu"></span>
-              <svg class="w-5 h-5 text-kasavu" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
-              </svg>
-              <span class="h-px flex-1 bg-gradient-to-l from-transparent via-kasavu/55 to-kasavu"></span>
-            </div>
-          </header>
+    /* Quick actions */
+    .actions-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
 
-          <!-- 2. Event Details Section -->
-          <section class="relative z-10 text-center space-y-6 reveal reveal-delay-4" aria-label="Wedding Event Details">
-            <!-- Date & Muhurtham Glassmorphism Card -->
-            <div class="glass-card inline-flex flex-col items-center px-6 sm:px-10 py-5 sm:py-6 rounded-2xl w-full max-w-md mx-auto">
-              <p class="font-body text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-kasavu font-medium mb-1">
-                Auspicious Date
-              </p>
-              <p class="font-display font-bold text-2xl sm:text-3xl text-forest tracking-wide">
-                Sunday, 07 February 2027
-              </p>
-              <p class="font-body text-xs text-forest/75 mt-0.5">(07-Feb-2027)</p>
-              <div class="w-20 h-px bg-gradient-to-r from-transparent via-kasavu/65 to-transparent my-3"></div>
-              <p class="font-body text-sm sm:text-base text-maroon font-medium">
-                Muhurtham: 10:40 AM to 11:20 AM (IST)
-              </p>
-            </div>
+    @media (min-width: 640px) {
+      .actions-row {
+        flex-direction: row;
+      }
+    }
 
-            <!-- Venue Glassmorphism Card -->
-            <div class="glass-card rounded-2xl px-6 sm:px-10 py-5 sm:py-6 w-full max-w-md mx-auto">
-              <p class="font-body text-[11px] sm:text-xs tracking-[0.26em] uppercase text-kasavu font-medium mb-1.5">
-                Venue
-              </p>
-              <h3 class="font-display font-bold text-2xl sm:text-[1.85rem] text-forest">
-                Meva Convention Center
-              </h3>
-              <p class="font-body text-sm sm:text-base text-[#4A3F32] mt-0.5">
-                Palachira, Varkala, Trivandrum
-              </p>
+    .btn-secondary {
+      width: 100%;
+      max-width: 260px;
+      padding: 11px 22px;
+      background-color: rgba(246, 242, 231, 0.94);
+      color: var(--forest);
+      border: 1px solid var(--kasavu);
+      box-shadow: 0 4px 12px rgba(110, 82, 24, 0.08);
+    }
 
-              <!-- Clickable Google Maps Button -->
-              <div class="mt-5">
-                <a
-                  href="https://maps.app.goo.gl/vC8VdEJ7PafWVmxa7"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="luxury-btn inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-maroon text-ivory font-body text-sm font-medium tracking-wide shadow-md hover:bg-maroon-deep active:scale-[0.98] border border-kasavu/50"
-                >
-                  <svg class="w-4 h-4 text-kasavu-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  Open in Google Maps
-                </a>
-              </div>
-            </div>
-          </section>
+    @media (min-width: 640px) {
+      .btn-secondary {
+        width: auto;
+      }
+    }
 
-          <!-- 3. Live Countdown Timer Section -->
-          <section class="relative z-10 mt-10 pt-8 border-t border-kasavu/35 text-center reveal reveal-delay-5" aria-label="Countdown to the wedding">
-            <p class="font-body text-[11px] sm:text-xs tracking-[0.24em] uppercase text-kasavu font-medium mb-4">
-              Counting Down to the Muhurtham
-            </p>
-            <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-3.5 max-w-md mx-auto">
-              <div class="countdown-tile rounded-xl py-3 px-2">
-                <span id="days" class="block font-display font-bold text-2xl sm:text-3xl text-maroon leading-none">00</span>
-                <span class="block mt-1.5 font-body text-[10px] sm:text-[11px] uppercase tracking-widest text-forest/80">Days</span>
-              </div>
-              <div class="countdown-tile rounded-xl py-3 px-2">
-                <span id="hours" class="block font-display font-bold text-2xl sm:text-3xl text-maroon leading-none">00</span>
-                <span class="block mt-1.5 font-body text-[10px] sm:text-[11px] uppercase tracking-widest text-forest/80">Hours</span>
-              </div>
-              <div class="countdown-tile rounded-xl py-3 px-2">
-                <span id="minutes" class="block font-display font-bold text-2xl sm:text-3xl text-maroon leading-none">00</span>
-                <span class="block mt-1.5 font-body text-[10px] sm:text-[11px] uppercase tracking-widest text-forest/80">Mins</span>
-              </div>
-              <div class="countdown-tile rounded-xl py-3 px-2">
-                <span id="seconds" class="block font-display font-bold text-2xl sm:text-3xl text-maroon leading-none">00</span>
-                <span class="block mt-1.5 font-body text-[10px] sm:text-[11px] uppercase tracking-widest text-forest/80">Secs</span>
-              </div>
-            </div>
-            <p id="countdown-message" class="hidden mt-3 font-display italic text-lg text-maroon font-semibold">
-              The auspicious Muhurtham has begun!
-            </p>
-          </section>
+    .btn-secondary:hover {
+      background-color: var(--kasavu);
+      color: var(--ivory);
+    }
 
-          <!-- 4. Quick Actions -->
-          <section class="relative z-10 no-print mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 reveal reveal-delay-5" aria-label="Quick Actions">
-            <button
-              type="button"
-              id="add-to-calendar-btn"
-              class="luxury-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-kasavu bg-ivory/90 text-forest font-body text-sm font-medium hover:bg-kasavu hover:text-ivory active:scale-[0.98] shadow-sm"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-              Add to Calendar (.ics)
-            </button>
+    /* Footer */
+    .card-footer {
+      margin-top: 38px;
+    }
 
-            <button
-              type="button"
-              id="share-btn"
-              class="luxury-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-kasavu bg-ivory/90 text-forest font-body text-sm font-medium hover:bg-kasavu hover:text-ivory active:scale-[0.98] shadow-sm"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="18" cy="5" r="3"></circle>
-                <circle cx="6" cy="12" r="3"></circle>
-                <circle cx="18" cy="19" r="3"></circle>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-              </svg>
-              Share / Copy Link
-            </button>
-          </section>
+    .footer-blessing {
+      margin: 8px 0 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(35, 74, 50, 0.84);
+    }
 
-          <!-- 5. Lotus & Jasmine SVG Footer Ornament -->
-          <footer class="relative z-10 mt-10 text-center reveal reveal-delay-5">
-            <svg class="w-40 h-11 mx-auto text-kasavu/80" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M10 28C32 28 48 28 66 28" stroke="#A88432" stroke-width="1" stroke-linecap="round"/>
-              <path d="M114 28C132 28 148 28 170 28" stroke="#A88432" stroke-width="1" stroke-linecap="round"/>
-              <path d="M58 28C54 22 47 21 44 25C47 29 54 30 58 28Z" fill="#234A32" fill-opacity="0.72"/>
-              <path d="M122 28C126 22 133 21 136 25C133 29 126 30 122 28Z" fill="#234A32" fill-opacity="0.72"/>
-              <path d="M90 7C86 15.5 85 24 90 32C95 24 94 15.5 90 7Z" fill="#6E1F2A" fill-opacity="0.86"/>
-              <path d="M90 32C82 28 76 20 75 13C81 17 86 24 90 32Z" fill="#A88432" fill-opacity="0.8"/>
-              <path d="M90 32C98 28 104 20 105 13C99 17 94 24 90 32Z" fill="#A88432" fill-opacity="0.8"/>
-              <path d="M90 33C79 32 70 27 67 22C74 23 82 27 90 33Z" fill="#234A32" fill-opacity="0.65"/>
-              <path d="M90 33C101 32 110 27 113 22C106 23 98 27 90 33Z" fill="#234A32" fill-opacity="0.65"/>
-              <circle cx="38" cy="28" r="2.2" fill="#A88432"/>
-              <circle cx="142" cy="28" r="2.2" fill="#A88432"/>
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      padding: 10px 22px;
+      border-radius: 999px;
+      background-color: var(--forest);
+      color: var(--ivory);
+      border: 1px solid rgba(212, 180, 106, 0.55);
+      font-size: 0.85rem;
+      box-shadow: 0 12px 28px rgba(24, 42, 30, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      z-index: 50;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .garland-svg,
+      .lamp-flame,
+      .lamp-halo,
+      .gold-shimmer-text {
+        animation: none;
+      }
+    }
+
+    /* Print / Save as PDF styles */
+    @media print {
+      body {
+        background: var(--ivory);
+      }
+      #gold-dust-canvas,
+      .no-print,
+      .toast {
+        display: none !important;
+      }
+      .page-wrap {
+        padding: 0;
+        max-width: 100%;
+      }
+      .kasavu-frame {
+        box-shadow: none;
+      }
+      .gold-shimmer-text {
+        -webkit-text-fill-color: var(--maroon);
+        color: var(--maroon);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gold-dust-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-wrap">
+    <div class="kasavu-frame">
+      <div class="kasavu-outer-border">
+        <div class="kasavu-woven-band">
+          <article class="kasavu-inner-border" aria-label="Wedding Invitation">
+
+            <!-- Subtle scalloped temple-inspired SVG arch -->
+            <svg class="arch-svg" viewBox="0 0 600 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 124 C18 76, 56 46, 118 46 C158 46, 198 34, 244 20 C268 13, 286 6, 300 4 C314 6, 332 13, 356 20 C402 34, 442 46, 482 46 C544 46, 582 76, 582 124" stroke="#A88432" stroke-width="1.2"/>
+              <path d="M30 124 C30 84, 66 56, 122 56 C164 56, 202 44, 248 29 C272 22, 288 15, 300 13 C312 15, 328 22, 352 29 C398 44, 436 56, 478 56 C534 56, 570 84, 570 124" stroke="#6E1F2A" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.55"/>
             </svg>
-            <p class="mt-2 font-display italic text-sm sm:text-base text-forest/80">
-              With love, blessings &amp; warm regards
-            </p>
-          </footer>
 
+            <!-- Soft jasmine & marigold garland accents -->
+            <svg class="garland-svg" viewBox="0 0 600 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M-8 4 Q 112 86 266 18" stroke="#A88432" stroke-width="1" stroke-dasharray="2 3" opacity="0.72"/>
+              <path d="M608 4 Q 488 86 334 18" stroke="#A88432" stroke-width="1" stroke-dasharray="2 3" opacity="0.72"/>
+
+              <g fill="#FFFDF6" stroke="#D9CFAF" stroke-width="0.6">
+                <circle cx="38" cy="28" r="5"/><circle cx="58" cy="36" r="4.5"/><circle cx="78" cy="43" r="5"/>
+                <circle cx="118" cy="51" r="5"/><circle cx="138" cy="53" r="4.5"/><circle cx="158" cy="52" r="5"/>
+                <circle cx="198" cy="46" r="4.8"/><circle cx="218" cy="40" r="4.5"/><circle cx="238" cy="32" r="4.5"/>
+                <circle cx="562" cy="28" r="5"/><circle cx="542" cy="36" r="4.5"/><circle cx="522" cy="43" r="5"/>
+                <circle cx="482" cy="51" r="5"/><circle cx="462" cy="53" r="4.5"/><circle cx="442" cy="52" r="5"/>
+                <circle cx="402" cy="46" r="4.8"/><circle cx="382" cy="40" r="4.5"/><circle cx="362" cy="32" r="4.5"/>
+              </g>
+              <g fill="#D88A1E" opacity="0.88">
+                <circle cx="18" cy="18" r="4.8"/><circle cx="98" cy="48" r="5.5"/><circle cx="178" cy="50" r="5.5"/><circle cx="255" cy="24" r="4.2"/>
+                <circle cx="582" cy="18" r="4.8"/><circle cx="502" cy="48" r="5.5"/><circle cx="422" cy="50" r="5.5"/><circle cx="345" cy="24" r="4.2"/>
+              </g>
+              <g fill="#234A32" opacity="0.58">
+                <path d="M98 54 C93 64 96 71 98 74 C100 71 103 64 98 54 Z"/>
+                <path d="M178 56 C173 66 176 73 178 76 C180 73 183 66 178 56 Z"/>
+                <path d="M502 54 C497 64 500 71 502 74 C504 71 507 64 502 54 Z"/>
+                <path d="M422 56 C417 66 420 73 422 76 C424 73 427 66 422 56 Z"/>
+              </g>
+            </svg>
+
+            <!-- Corner filigree accents -->
+            <svg class="corner-filigree tl" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M4 56V14C4 8.477 8.477 4 14 4H56" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M12 42V18C12 14.686 14.686 12 18 12H42" stroke="currentColor" stroke-width="0.9"/>
+              <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="corner-filigree tr" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M4 56V14C4 8.477 8.477 4 14 4H56" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M12 42V18C12 14.686 14.686 12 18 12H42" stroke="currentColor" stroke-width="0.9"/>
+              <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="corner-filigree bl" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M4 56V14C4 8.477 8.477 4 14 4H56" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M12 42V18C12 14.686 14.686 12 18 12H42" stroke="currentColor" stroke-width="0.9"/>
+              <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="corner-filigree br" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M4 56V14C4 8.477 8.477 4 14 4H56" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M12 42V18C12 14.686 14.686 12 18 12H42" stroke="currentColor" stroke-width="0.9"/>
+              <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+
+            <!-- Subtle banana leaf watermarks -->
+            <svg class="leaf-watermark left" viewBox="0 0 140 120" fill="none" aria-hidden="true">
+              <path d="M10 112 C25 75 55 40 110 20 C95 62 65 92 10 112 Z" fill="currentColor"/>
+              <path d="M10 112 C38 82 72 52 110 20" stroke="#F6F2E7" stroke-width="1.5"/>
+            </svg>
+            <svg class="leaf-watermark right" viewBox="0 0 140 120" fill="none" aria-hidden="true">
+              <path d="M10 112 C25 75 55 40 110 20 C95 62 65 92 10 112 Z" fill="currentColor"/>
+              <path d="M10 112 C38 82 72 52 110 20" stroke="#F6F2E7" stroke-width="1.5"/>
+            </svg>
+
+            <div class="content-layer">
+              <!-- Nilavilakku Brass Lamp -->
+              <header>
+                <div style="margin-bottom: 18px;">
+                  <svg width="86" height="122" viewBox="0 0 100 140" fill="none" role="img" aria-label="Traditional Kerala brass nilavilakku lamp" style="margin: 0 auto; display: block;">
+                    <defs>
+                      <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#F6C85F" stop-opacity="0.68"/>
+                        <stop offset="100%" stop-color="#F6C85F" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#8A671F"/>
+                        <stop offset="45%" stop-color="#DFBE6F"/>
+                        <stop offset="100%" stop-color="#8A671F"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="lamp-halo" cx="50" cy="22" r="20" fill="url(#haloGrad)"/>
+                    <g class="lamp-flame">
+                      <path d="M50 6C50 6 43.5 16.5 43.5 22C43.5 25.6 46.4 28.5 50 28.5C53.6 28.5 56.5 25.6 56.5 22C56.5 16.5 50 6 50 6Z" fill="#E6A328"/>
+                      <path d="M50 13.5C50 13.5 46.8 19 46.8 22C46.8 23.8 48.2 25.2 50 25.2C51.8 25.2 53.2 23.8 53.2 22C53.2 19 50 13.5 50 13.5Z" fill="#FFF7DC"/>
+                    </g>
+                    <g class="lamp-flame delay-1">
+                      <path d="M22 35C22 35 18 42 18 45.8C18 48 19.8 49.8 22 49.8C24.2 49.8 26 48 26 45.8C26 42 22 35 22 35Z" fill="#E6A328"/>
+                      <path d="M22 40C22 40 20.2 43.4 20.2 45.4C20.2 46.5 21 47.4 22 47.4C23 47.4 23.8 46.5 23.8 45.4C23.8 43.4 22 40 22 40Z" fill="#FFF7DC"/>
+                    </g>
+                    <g class="lamp-flame delay-2">
+                      <path d="M78 35C78 35 74 42 74 45.8C74 48 75.8 49.8 78 49.8C80.2 49.8 82 48 82 45.8C82 42 78 35 78 35Z" fill="#E6A328"/>
+                      <path d="M78 40C78 40 76.2 43.4 76.2 45.4C76.2 46.5 77 47.4 78 47.4C79 47.4 79.8 46.5 79.8 45.4C79.8 43.4 78 40 78 40Z" fill="#FFF7DC"/>
+                    </g>
+                    <path d="M50 28.5C48.2 34.5 45.2 38.5 45.2 43.5H54.8C54.8 38.5 51.8 34.5 50 28.5Z" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
+                    <path d="M16 49C20.5 57.5 33 63 50 63C67 63 79.5 57.5 84 49C77 51.8 64.5 53.2 50 53.2C35.5 53.2 23 51.8 16 49Z" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="1.1" stroke-linejoin="round"/>
+                    <path d="M25 53.5C31.5 61 40 66 50 66C60 66 68.5 61 75 53.5" stroke="#6E5015" stroke-width="0.95"/>
+                    <rect x="46" y="66" width="8" height="43" rx="2" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
+                    <ellipse cx="50" cy="77" rx="7.2" ry="2.6" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
+                    <ellipse cx="50" cy="92.5" rx="8.5" ry="3.1" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
+                    <path d="M39.5 109H60.5L65.5 117H34.5L39.5 109Z" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="0.9"/>
+                    <path d="M28 117H72L75 123.5H25L28 117Z" fill="url(#brassGrad)" stroke="#6E5015" stroke-width="1"/>
+                    <ellipse cx="50" cy="125" rx="26" ry="3.6" fill="#7A5B1A"/>
+                  </svg>
+                </div>
+
+                <p class="tagline">Together with their families</p>
+                <div class="invitation-heading-row">
+                  <h2 class="invitation-label">Wedding Invitation</h2>
+                </div>
+
+                <h1 class="couple-names">
+                  <span class="gold-shimmer-text">Dr. Ananya A. G.</span>
+                  <span class="ampersand" aria-hidden="true">&amp;</span>
+                  <span class="gold-shimmer-text">Dr. Vikhnesh V.</span>
+                </h1>
+
+                <p class="invite-subtitle">
+                  Cordially invite you to celebrate their wedding ceremony
+                </p>
+
+                <div class="ornate-divider" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#A88432">
+                    <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+                  </svg>
+                </div>
+              </header>
+
+              <!-- Date, Muhurtham & Venue Cards -->
+              <section class="cards-stack" aria-label="Wedding Event Details">
+                <div class="glass-card">
+                  <p class="card-kicker">Auspicious Date</p>
+                  <p class="card-date">Sunday, 07 February 2027</p>
+                  <p class="card-subdate">(07-Feb-2027)</p>
+                  <div class="card-rule"></div>
+                  <p class="card-time">Muhurtham: 10:40 AM to 11:20 AM (IST)</p>
+                </div>
+
+                <div class="glass-card">
+                  <p class="card-kicker">Venue</p>
+                  <h3 class="venue-name">Meva Convention Center</h3>
+                  <p class="venue-address">Palachira, Varkala, Trivandrum</p>
+                  <a
+                    href="https://maps.app.goo.gl/vC8VdEJ7PafWVmxa7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-map"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4B46A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Open in Google Maps
+                  </a>
+                </div>
+              </section>
+
+              <!-- Live IST Countdown -->
+              <section class="countdown-section" aria-label="Countdown to the Muhurtham">
+                <p class="card-kicker">Counting Down to the Muhurtham</p>
+                <div id="countdown" class="countdown-grid">
+                  <div class="countdown-tile">
+                    <span id="days" class="countdown-num">00</span>
+                    <span class="countdown-label">Days</span>
+                  </div>
+                  <div class="countdown-tile">
+                    <span id="hours" class="countdown-num">00</span>
+                    <span class="countdown-label">Hours</span>
+                  </div>
+                  <div class="countdown-tile">
+                    <span id="minutes" class="countdown-num">00</span>
+                    <span class="countdown-label">Mins</span>
+                  </div>
+                  <div class="countdown-tile">
+                    <span id="seconds" class="countdown-num">00</span>
+                    <span class="countdown-label">Secs</span>
+                  </div>
+                </div>
+                <p id="countdown-message" class="countdown-msg">
+                  The auspicious Muhurtham has begun!
+                </p>
+              </section>
+
+              <!-- Calendar & Share Actions -->
+              <section class="actions-row no-print" aria-label="Quick Actions">
+                <button type="button" id="add-to-calendar-btn" class="btn btn-secondary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  Add to Calendar (.ics)
+                </button>
+
+                <button type="button" id="share-btn" class="btn btn-secondary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                  Share / Copy Link
+                </button>
+              </section>
+
+              <!-- Lotus Footer Ornament -->
+              <footer class="card-footer">
+                <svg width="168" height="46" viewBox="0 0 180 50" fill="none" aria-hidden="true" style="margin: 0 auto; display: block;">
+                  <path d="M10 28C32 28 48 28 66 28" stroke="#A88432" stroke-width="1" stroke-linecap="round"/>
+                  <path d="M114 28C132 28 148 28 170 28" stroke="#A88432" stroke-width="1" stroke-linecap="round"/>
+                  <path d="M58 28C54 22 47 21 44 25C47 29 54 30 58 28Z" fill="#234A32" fill-opacity="0.72"/>
+                  <path d="M122 28C126 22 133 21 136 25C133 29 126 30 122 28Z" fill="#234A32" fill-opacity="0.72"/>
+                  <path d="M90 7C86 15.5 85 24 90 32C95 24 94 15.5 90 7Z" fill="#6E1F2A" fill-opacity="0.86"/>
+                  <path d="M90 32C82 28 76 20 75 13C81 17 86 24 90 32Z" fill="#A88432" fill-opacity="0.8"/>
+                  <path d="M90 32C98 28 104 20 105 13C99 17 94 24 90 32Z" fill="#A88432" fill-opacity="0.8"/>
+                  <path d="M90 33C79 32 70 27 67 22C74 23 82 27 90 33Z" fill="#234A32" fill-opacity="0.65"/>
+                  <path d="M90 33C101 32 110 27 113 22C106 23 98 27 90 33Z" fill="#234A32" fill-opacity="0.65"/>
+                  <circle cx="38" cy="28" r="2.2" fill="#A88432"/>
+                  <circle cx="142" cy="28" r="2.2" fill="#A88432"/>
+                </svg>
+                <p class="footer-blessing">With love, blessings &amp; warm regards</p>
+              </footer>
+            </div>
+
+          </article>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Toast Notification -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-forest text-ivory font-body text-xs sm:text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 border border-kasavu/50 z-50"
-  >
-    Link copied to clipboard!
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Link copied to clipboard!</div>
 
   <script>
     (function () {
-      // 1. Ambient Floating Gold Dust Particles Canvas (lightweight & non-distracting)
+      // 1. Ambient floating gold dust canvas
       const canvas = document.getElementById('gold-dust-canvas');
-      if (canvas && canvas.getContext) {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (canvas && canvas.getContext && !prefersReducedMotion) {
         const ctx = canvas.getContext('2d');
         let particles = [];
-        const particleCount = 34;
+        const particleCount = 32;
 
         function resizeCanvas() {
           canvas.width = window.innerWidth;
@@ -642,10 +939,10 @@
             particles.push({
               x: Math.random() * canvas.width,
               y: Math.random() * canvas.height,
-              r: Math.random() * 1.9 + 0.6,
-              speedY: Math.random() * 0.25 + 0.08,
-              driftX: (Math.random() - 0.5) * 0.2,
-              alpha: Math.random() * 0.45 + 0.15,
+              r: Math.random() * 1.8 + 0.6,
+              speedY: Math.random() * 0.24 + 0.08,
+              driftX: (Math.random() - 0.5) * 0.18,
+              alpha: Math.random() * 0.42 + 0.14,
               pulse: Math.random() * Math.PI * 2
             });
           }
@@ -665,10 +962,10 @@
             if (p.x < -6) p.x = canvas.width + 6;
             if (p.x > canvas.width + 6) p.x = -6;
 
-            const currentAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
+            const alpha = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(168, 132, 50, ${currentAlpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(168, 132, 50, ${alpha.toFixed(3)})`;
             ctx.fill();
           }
           requestAnimationFrame(animateDust);
@@ -680,73 +977,64 @@
           resizeCanvas();
           createParticles();
         });
-        window.addEventListener('load', animateDust);
-        // Start immediately in case load already fired in preview
         animateDust();
       }
 
-      // 2. Live Countdown Timer to Sunday, February 7, 2027 at 10:40 AM IST (+05:30)
-      const weddingTime = new Date('2027-02-07T10:40:00+05:30').getTime();
+      // 2. Live IST countdown to Sunday, 07 February 2027 at 10:40 AM (+05:30)
+      const targetMs = new Date('2027-02-07T10:40:00+05:30').getTime();
       const daysEl = document.getElementById('days');
       const hoursEl = document.getElementById('hours');
       const minutesEl = document.getElementById('minutes');
       const secondsEl = document.getElementById('seconds');
       const countdownEl = document.getElementById('countdown');
-      const countdownMsgEl = document.getElementById('countdown-message');
+      const messageEl = document.getElementById('countdown-message');
 
-      function pad(num) {
-        return String(num).padStart(2, '0');
-      }
+      const pad = (n) => String(n).padStart(2, '0');
 
       function updateCountdown() {
-        const distance = weddingTime - Date.now();
-        if (distance <= 0) {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
           daysEl.textContent = '00';
           hoursEl.textContent = '00';
           minutesEl.textContent = '00';
           secondsEl.textContent = '00';
-          countdownMsgEl.classList.remove('hidden');
-          countdownEl.classList.add('opacity-70');
+          countdownEl.style.opacity = '0.7';
+          messageEl.classList.add('is-visible');
           return;
         }
 
-        daysEl.textContent = pad(Math.floor(distance / (1000 * 60 * 60 * 24)));
-        hoursEl.textContent = pad(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
-        minutesEl.textContent = pad(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
-        secondsEl.textContent = pad(Math.floor((distance % (1000 * 60)) / 1000));
+        daysEl.textContent = pad(Math.floor(diff / 86400000));
+        hoursEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        minutesEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+        secondsEl.textContent = pad(Math.floor((diff % 60000) / 1000));
       }
 
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // 3. Toast helper
+      // 3. Toast notification helper
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
 
-      function showToast(message) {
-        toastEl.textContent = message;
-        toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
-        toastEl.classList.add('opacity-100', 'translate-y-0');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-          toastEl.classList.remove('opacity-100', 'translate-y-0');
-        }, 2800);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2800);
       }
 
-      // 4. Add to Calendar (.ics file download)
-      // Feb 7, 2027, 10:40 AM - 11:20 AM IST == 05:10 UTC - 05:50 UTC
+      // 4. Downloadable .ics calendar file (10:40 AM - 11:20 AM IST == 05:10 - 05:50 UTC)
       document.getElementById('add-to-calendar-btn').addEventListener('click', function () {
         try {
-          const icsLines = [
+          const ics = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Kerala Kasavu Wedding Invitation//EN',
+            'PRODID:-//Royal Kasavu Wedding Invitation//EN',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
             'UID:ananya-vikhnesh-wedding-20270207@invitation',
-            'DTSTAMP:20261223T083000Z',
+            'DTSTAMP:20261223T090000Z',
             'DTSTART:20270207T051000Z',
             'DTEND:20270207T055000Z',
             'SUMMARY:Wedding of Dr. Ananya A. G. & Dr. Vikhnesh V.',
@@ -756,16 +1044,16 @@
             'STATUS:CONFIRMED',
             'END:VEVENT',
             'END:VCALENDAR'
-          ];
+          ].join('\r\n');
 
-          const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
           const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = 'Ananya-and-Vikhnesh-Wedding.ics';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Ananya-and-Vikhnesh-Wedding.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
           URL.revokeObjectURL(url);
           showToast('Calendar invite (.ics) downloaded!');
         } catch (err) {
@@ -773,32 +1061,32 @@
         }
       });
 
-      // 5. Share / Copy Link (Web Share API with execCommand fallback)
+      // 5. Share / copy link button
       document.getElementById('share-btn').addEventListener('click', function () {
+        const shareUrl = window.location.href;
         const shareText =
           'Wedding Invitation: Dr. Ananya A. G. & Dr. Vikhnesh V. | Sunday, 07 February 2027 (10:40 AM – 11:20 AM IST) | Meva Convention Center, Palachira, Varkala, Trivandrum | Map: https://maps.app.goo.gl/vC8VdEJ7PafWVmxa7';
-        const shareUrl = window.location.href;
 
-        if (navigator.share) {
+        if (navigator.share && shareUrl.startsWith('http')) {
           navigator.share({
-            title: 'Wedding Invitation: Dr. Ananya A. G. & Dr. Vikhnesh V.',
+            title: 'Wedding Invitation | Dr. Ananya A. G. & Dr. Vikhnesh V.',
             text: shareText,
             url: shareUrl
           }).catch(function () {});
           return;
         }
 
+        const valueToCopy = shareUrl.startsWith('http') ? shareUrl : shareText;
         try {
-          const tempInput = document.createElement('textarea');
-          tempInput.value = shareUrl.startsWith('http') ? shareUrl : shareText;
-          tempInput.setAttribute('readonly', '');
-          tempInput.style.position = 'fixed';
-          tempInput.style.opacity = '0';
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          tempInput.setSelectionRange(0, tempInput.value.length);
+          const input = document.createElement('textarea');
+          input.value = valueToCopy;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
           document.execCommand('copy');
-          document.body.removeChild(tempInput);
+          document.body.removeChild(input);
           showToast('Link copied to clipboard!');
         } catch (err) {
           showToast('Copy the link from your browser address bar.');
